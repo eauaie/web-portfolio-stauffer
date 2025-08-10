@@ -1,0 +1,12 @@
+:root { --ink:#111; --bg:#ffffff; --accent:#111; --shadow:0 8px 24px rgba(0,0,0,.08); }
+* { box-sizing: border-box; }
+.backbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--bg); color: var(--ink);
+  border-bottom: 1px solid rgba(0,0,0,.08);
+  padding: .75rem 1rem; display: flex; align-items: center; gap: .75rem;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+.backbar a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.backbar a:hover { text-decoration: underline; }
+.backbar .crumbs { opacity: .7; }

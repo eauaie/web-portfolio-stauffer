@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IA6: CSS Transforms and Filters — Stauffer</title>
+  <link rel="stylesheet" href="../assets/backlink.css" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <style>
+    .ia-meta { color: var(--muted); margin: .25rem 0 1rem; }
+    .ia-actions { display:flex; gap:.75rem; flex-wrap:wrap; margin-top:.5rem; }
+    .thumb img { object-fit: contain; background:#0b0d1a; }
+    /* Lightbox */
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; padding: 2rem; }
+    .lightbox.show { display: flex; }
+    .lightbox img { max-width: min(92vw, 1400px); max-height: 92vh; border-radius: 14px; box-shadow: 0 30px 120px rgba(0,0,0,.6); }
+    .lightbox button.close { position: fixed; top: 16px; right: 16px; font-size: 28px; background: #fff; border: 1px solid rgba(0,0,0,.15); border-radius: 999px; width: 40px; height: 40px; cursor: pointer; }
+    .hint { color: var(--muted); font-size:.9rem; margin-top:.25rem; }
+  </style>
+</head>
+<body>
+  <nav class="backbar">
+    <a href="../index.html">← Back to Portfolio</a>
+    <span class="crumbs">/ IA6</span>
+  </nav>
+  <main class="wrapper">
+    <article class="card">
+      <figure class="thumb">
+        <a href="../screenshots/ia6.jpg" class="preview" aria-label="Open full-size screenshot">
+          <img src="../screenshots/ia6.jpg" alt="Screenshot for IA6: CSS Transforms and Filters" />
+        </a>
+      </figure>
+      <div class="card-body">
+        <h1 class="h1" style="margin:0 0 .25rem 0;">IA6: CSS Transforms and Filters</h1>
+        <p class="ia-meta">IA6 targets the use and application of different CSS transform and filter effects.</p>
+        <div class="ia-actions">
+          <a class="cta preview" href="../screenshots/ia6.jpg" aria-label="Open full-size screenshot">View full-size screenshot →</a>
+          <a class="cta" href="../downloads/ia6.zip" download>Download IA6 (.zip)</a>
+        </div>
+        <div class="hint">Tip: Click the preview again or press Esc to close. The browser back button also closes the preview.</div>
+      </div>
+    </article>
+    <p class="p" style="margin-top: 1rem;">
+      <!-- Replace this card with your finished assignment content if desired.
+           Keep the Back to Portfolio bar at the top. -->
+    </p>
+  </main>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <img src="../screenshots/ia6.jpg" alt="IA6: CSS Transforms and Filters full-size preview">
+    <button class="close" aria-label="Close">×</button>
+  </div>
+
+  <script>
+    (function() {
+      const lb = document.getElementById('lightbox');
+      const triggers = document.querySelectorAll('a.preview');
+      function openLB(e) {
+        if (e) e.preventDefault();
+        lb.classList.add('show');
+        document.body.style.overflow = 'hidden';
+        try { history.pushState({lightbox:true}, '', '#preview'); } catch(_) {}
+      }
+      function closeLB() {
+        lb.classList.remove('show');
+        document.body.style.overflow = '';
+      }
+
+      triggers.forEach(a => a.addEventListener('click', openLB));
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb || e.target.classList.contains('close')) {
+          // Use back if we can, else just close
+          if (location.hash === '#preview') { history.back(); }
+          else { closeLB(); }
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lb.classList.contains('show')) {
+          if (location.hash === '#preview') { history.back(); }
+          else { closeLB(); }
+        }
+      });
+      window.addEventListener('popstate', (e) => {
+        // If user pressed back and lightbox is open, close it
+        if (lb.classList.contains('show')) closeLB();
+      });
+    })();
+  </script>
+</body>
+</html>
